@@ -25,7 +25,7 @@ public class FreeTextRunListener extends RunListener<Run<?, ?>> {
                 + " isBuilding=" + build.isBuilding()
                 + " isLogUpdated=" + build.isLogUpdated());
         try {
-            searchBackendManager.storeBuild(build);
+            LuceneWriteExecutor.run(() -> searchBackendManager.storeBuild(build));
             logger.debug("onStarted: stored OK build=" + build.getFullDisplayName());
         } catch (IOException e) {
             logger.error("When saving the started build index: ", e);
@@ -39,7 +39,7 @@ public class FreeTextRunListener extends RunListener<Run<?, ?>> {
                 + " result=" + build.getResult()
                 + " duration=" + build.getDuration());
         try {
-            searchBackendManager.storeBuild(build);
+            LuceneWriteExecutor.run(() -> searchBackendManager.storeBuild(build));
             logger.debug("onCompleted: stored OK build=" + build.getFullDisplayName());
         } catch (IOException e) {
             logger.error("When saving the finished build index: ", e);
@@ -51,7 +51,7 @@ public class FreeTextRunListener extends RunListener<Run<?, ?>> {
         logger.debug("onDeleted: removing build=" + build.getFullDisplayName()
                 + " number=" + build.getNumber());
         try {
-            searchBackendManager.removeBuild(build);
+            LuceneWriteExecutor.run(() -> searchBackendManager.removeBuild(build));
             logger.debug("onDeleted: removed OK build=" + build.getFullDisplayName());
         } catch (IOException e) {
             logger.error("When removing the deleted build index: ", e);

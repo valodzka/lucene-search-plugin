@@ -22,7 +22,7 @@ public class FreeTextItemListener extends ItemListener {
     public void onDeleted(Item item) {
         logger.debug("onDeleted: item=" + item.getFullName());
         try {
-            searchBackendManager.deleteJob(item.getFullName());
+            LuceneWriteExecutor.run(() -> searchBackendManager.deleteJob(item.getFullName()));
             logger.debug("onDeleted: deleted OK item=" + item.getFullName());
         } catch (IOException e) {
             logger.error("When deleting the job index: ", e);
@@ -42,7 +42,7 @@ public class FreeTextItemListener extends ItemListener {
             } else {
                 oldFullName = item.getParent().getFullName() + "/" + oldName;
             }
-            searchBackendManager.renameJob(oldFullName, (Job<?, ?>) item);
+            LuceneWriteExecutor.run(() -> searchBackendManager.renameJob(oldFullName, (Job<?, ?>) item));
             logger.debug("onRenamed: renamed OK old=" + oldFullName + " new=" + item.getFullName());
         } catch (IOException e) {
             logger.error("When renaming the job index: ", e);
@@ -56,7 +56,7 @@ public class FreeTextItemListener extends ItemListener {
         }
         logger.debug("onLocationChanged: old=" + oldFullName + " new=" + newFullName + " item=" + item.getFullName());
         try {
-            searchBackendManager.renameJob(oldFullName, (Job<?, ?>) item);
+            LuceneWriteExecutor.run(() -> searchBackendManager.renameJob(oldFullName, (Job<?, ?>) item));
             logger.debug("onLocationChanged: moved OK old=" + oldFullName + " new=" + newFullName);
         } catch (IOException e) {
             logger.error("When moving the job index: ", e);
